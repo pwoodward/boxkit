@@ -1,4 +1,4 @@
-FROM ghcr.io/ublue-os/fedora-toolbox:latest
+FROM quay.io/fedora/fedora-toolbox:latest
 
 LABEL com.github.containers.toolbox="true" \
       usage="This image is meant to be used with the toolbox or distrobox command" \
@@ -6,7 +6,6 @@ LABEL com.github.containers.toolbox="true" \
       maintainer="peter.woodward@gmail.com"
 # Copy the setup scripts and package list
 COPY ../scripts/playdate.sh /
-COPY ../scripts/pd-config.sh /usr/share/playdate
 COPY ../scripts/distrobox-shims.sh /
 COPY ../packages/playdate.packages /
 
@@ -17,8 +16,10 @@ RUN rm /playdate.sh /distrobox-shims.sh /playdate.packages
 RUN curl -sSL https://download.panic.com/playdate_sdk/Linux/PlaydateSDK-latest.tar.gz -o /tmp/playdate.tar.gz && \
     tar -xf /tmp/playdate.tar.gz -C /tmp/ --no-same-permissions --no-same-owner && \
     mv /tmp/PlaydateSDK-* /usr/share/playdate && \
-    rm /tmp/playdate.tar.gz && \
-    chmod +x /usr/share/playdate/pd-config.sh && \
+    rm /tmp/playdate.tar.gz
+
+COPY ../scripts/pd-config.sh /usr/share/playdate
+RUN chmod +x /usr/share/playdate/pd-config.sh && \
     /usr/share/playdate/pd-config.sh
 
 
