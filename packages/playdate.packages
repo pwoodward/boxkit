@@ -1,0 +1,5 @@
+make
+libpng
+gtk3
+webkit2gtk4.1
+SDL2
